@@ -1,0 +1,582 @@
+{
+  "version": "1.0.0",
+  "domain": "hajj-umrah-manasik",
+  "terms": [
+    {
+      "id": "ihram",
+      "category": "state",
+      "arabic": "إحرام",
+      "arabicAliases": ["إحرام", "الإحرام", "احرام", "الاحرام", "محرم", "محرما", "محرمين"],
+      "canonical": {
+        "ar": ["إحرام", "الإحرام", "محرم"],
+        "tr": ["ihram", "İhram"],
+        "ur": ["احرام"],
+        "id": ["ihram"],
+        "en": ["ihram"],
+        "bn": ["ইহরাম"],
+        "fa": ["احرام"],
+        "ha": ["ihrami", "ihram"]
+      },
+      "forbiddenLiteralizations": ["prohibition", "forbiddance", "yasaklama", "haram kılma"],
+      "brief": {
+        "en": "Sacred state of consecration and ritual garments entered before Hajj or Umrah.",
+        "tr": "Hac veya umre niyetiyle girilen kutsal hal ve giyilen özel örtü.",
+        "ar": "نية الدخول في النسك مع التلبية واجتناب محظورات الإحرام.",
+        "ur": "حج یا عمرہ کی نیت سے مخصوص حالت اور لباس میں داخل ہونا۔",
+        "id": "Niat dan keadaan suci sebelum memulai ibadah haji atau umrah."
+      }
+    },
+    {
+      "id": "tawaf",
+      "category": "ritual",
+      "arabic": "طواف",
+      "arabicAliases": ["طواف", "الطواف", "نطوف", "يطوف", "طفت", "أطوف", "طواف الإفاضة", "طواف القدوم", "طواف الوداع"],
+      "canonical": {
+        "ar": ["طواف", "الطواف"],
+        "tr": ["tavaf", "Tavaf"],
+        "ur": ["طواف"],
+        "id": ["tawaf", "thawaf"],
+        "en": ["tawaf"],
+        "bn": ["তাওয়াফ"],
+        "fa": ["طواف"],
+        "ha": ["dawafi", "tawaf"]
+      },
+      "forbiddenLiteralizations": ["circling tour", "roaming", "etrafında gezinti"],
+      "brief": {
+        "en": "Seven counter-clockwise circuits around the Kaaba.",
+        "tr": "Kâbe etrafında saat yönünün tersine yapılan yedi dönüş.",
+        "ar": "الدوران حول الكعبة المشرفة سبعة أشواط.",
+        "ur": "خانہ کعبہ کے گرد سات چکر لگانا۔",
+        "id": "Mengelilingi Ka'bah sebanyak tujuh kali putaran."
+      }
+    },
+    {
+      "id": "say",
+      "category": "ritual",
+      "arabic": "سعي",
+      "arabicAliases": ["سعي", "السعي", "نسعى", "يسعى", "اسع", "سعيا"],
+      "canonical": {
+        "ar": ["سعي", "السعي"],
+        "tr": ["sa'y", "say", "Sa'y", "sa’y"],
+        "ur": ["سعی"],
+        "id": ["sa'i", "sai", "sa’i"],
+        "en": ["sa'y", "sai", "sa'i", "sa’y"],
+        "bn": ["সাঈ", "সায়ী"],
+        "fa": ["سعی"],
+        "ha": ["sa'ayi", "sa'y"]
+      },
+      "forbiddenLiteralizations": ["effort", "striving", "endeavor", "çaba", "gayret", "koşuşturma"],
+      "brief": {
+        "en": "Walking seven times between the hills of Safa and Marwa.",
+        "tr": "Safa ile Merve tepeleri arasında yedi kez gidip gelme ibadeti.",
+        "ar": "المشي سبعة أشواط بين الصفا والمروة.",
+        "ur": "صفا اور مروہ کے درمیان سات چکر چلنا۔",
+        "id": "Berjalan bolak-balik tujuh kali antara bukit Shafa dan Marwah."
+      }
+    },
+    {
+      "id": "arafat",
+      "category": "site",
+      "arabic": "عرفات",
+      "arabicAliases": ["عرفات", "عرفة", "جبل عرفة", "صعيد عرفات"],
+      "canonical": {
+        "ar": ["عرفات", "عرفة"],
+        "tr": ["Arafat", "arafat", "Arefe"],
+        "ur": ["عرفات", "عرفہ"],
+        "id": ["Arafah", "arafah", "Arafat"],
+        "en": ["Arafat", "Arafah"],
+        "bn": ["আরাফাত", "আরাফা"],
+        "fa": ["عرفات", "عرفه"],
+        "ha": ["Arfa", "Arafat"]
+      },
+      "forbiddenLiteralizations": ["recognition hill", "tanıma dağı"],
+      "brief": {
+        "en": "Plain east of Makkah where pilgrims stand on 9 Dhul-Hijjah (essential pillar of Hajj).",
+        "tr": "Zilhicce'nin 9. günü vakfe yapılan kutsal alan; haccın temel rüknü.",
+        "ar": "المشعر الحرام الذي يقف فيه الحجاج يوم التاسع من ذي الحجة.",
+        "ur": "نو ذوالحجہ کو وقوف کا میدان جو حج کا رکن اعظم ہے۔",
+        "id": "Padang tempat wukuf jemaah haji pada 9 Dzulhijjah."
+      }
+    },
+    {
+      "id": "muzdalifah",
+      "category": "site",
+      "arabic": "مزدلفة",
+      "arabicAliases": ["مزدلفة", "المزدلفة", "المشعر الحرام"],
+      "canonical": {
+        "ar": ["مزدلفة", "المزدلفة"],
+        "tr": ["Müzdelife", "müzdelife", "Muzdelife"],
+        "ur": ["مزدلفہ"],
+        "id": ["Muzdalifah", "muzdalifah"],
+        "en": ["Muzdalifah", "Muzdalifa"],
+        "bn": ["মুজদালিফা"],
+        "fa": ["مزدلفه"],
+        "ha": ["Muzdalifa"]
+      },
+      "forbiddenLiteralizations": ["the approaching place", "yaklaşma yeri"],
+      "brief": {
+        "en": "Open area between Arafat and Mina where pilgrims spend the night and collect pebbles.",
+        "tr": "Arafat ile Mina arasında gece vakfesi yapılan ve taş toplanan bölge.",
+        "ar": "منطقة بين عرفات ومنى يبيت فيها الحجاج ليلة العاشر من ذي الحجة.",
+        "ur": "عرفات اور منیٰ کے درمیان کی جگہ جہاں حاجی رات گزارتے ہیں۔",
+        "id": "Area antara Arafah dan Mina tempat mabit dan mengambil kerikil."
+      }
+    },
+    {
+      "id": "jamarat",
+      "category": "site",
+      "arabic": "جمرات",
+      "arabicAliases": ["جمرات", "الجمرات", "جمرة العقبة", "الجمرة الكبرى", "الجمرة الوسطى", "الجمرة الصغرى", "رمي الجمرات"],
+      "canonical": {
+        "ar": ["جمرات", "الجمرات", "جمرة"],
+        "tr": ["cemerat", "Cemerat", "Akabe cemresi", "cemre"],
+        "ur": ["جمرات", "جمرہ"],
+        "id": ["jamarat", "jumrah", "Jamarat"],
+        "en": ["Jamarat", "Jamrat", "jamarat"],
+        "bn": ["জামারা", "জামারাত"],
+        "fa": ["جمرات", "جمره"],
+        "ha": ["Jamarat"]
+      },
+      "forbiddenLiteralizations": ["hot embers", "burning coals", "kor ateşler", "sıcak köz"],
+      "brief": {
+        "en": "Three stone pillars in Mina where pilgrims perform the symbolic stoning (Ramy).",
+        "tr": "Mina'da şeytan taşlama ibadetinin yapıldığı üç cemre sütunu.",
+        "ar": "المواضع الثلاثة في منى التي يُرمى فيها الحصى أيام التشريق.",
+        "ur": "منیٰ میں تین ستون جن پر کنکریاں ماری جاتی ہیں۔",
+        "id": "Tiga pilar di Mina tempat jemaah melempar jumrah."
+      }
+    },
+    {
+      "id": "mina",
+      "category": "site",
+      "arabic": "منى",
+      "arabicAliases": ["منى", "بمنى", "مخيم منى", "خيام منى"],
+      "canonical": {
+        "ar": ["منى"],
+        "tr": ["Mina", "mina"],
+        "ur": ["منیٰ", "منی"],
+        "id": ["Mina"],
+        "en": ["Mina"],
+        "bn": ["মিনা"],
+        "fa": ["منا", "منى"],
+        "ha": ["Mina"]
+      },
+      "forbiddenLiteralizations": ["wishes", "hopes", "dilekler"],
+      "brief": {
+        "en": "Tent city valley near Makkah where pilgrims stay during the days of Tashriq.",
+        "tr": "Mekke yakınında hacıların çadırlarda konakladığı vadi.",
+        "ar": "وادي الخيام قرب مكة حيث يقيم الحجاج أيام التشريق.",
+        "ur": "مکہ کے قریب خیموں کی وادی جہاں حجاج ایام تشریق گزارتے ہیں۔",
+        "id": "Lembah kota tenda tempat jemaah bermalam selama hari Tasyrik."
+      }
+    },
+    {
+      "id": "miqat",
+      "category": "site",
+      "arabic": "ميقات",
+      "arabicAliases": ["ميقات", "الميقات", "مواقيت", "ذو الحليفة", "آبار علي", "يلملم", "الجحفة", "قرن المنازل"],
+      "canonical": {
+        "ar": ["ميقات", "الميقات"],
+        "tr": ["mikât", "mikat", "Mikat", "Mikât"],
+        "ur": ["میقات"],
+        "id": ["miqat", "Miqat"],
+        "en": ["miqat", "Miqat"],
+        "bn": ["মিকাত"],
+        "fa": ["میقات"],
+        "ha": ["mikati", "miqat"]
+      },
+      "forbiddenLiteralizations": ["appointment schedule", "fixed time slot", "randevu saati"],
+      "brief": {
+        "en": "Designated geographic boundary where pilgrims must enter Ihram.",
+        "tr": "Hacıların ihrama girmek zorunda olduğu belirlenmiş sınır noktası.",
+        "ar": "الحد المكاني الذي يحرم منه الحاج أو المعتمر قبل دخول مكة.",
+        "ur": "وہ مقررہ حد جہاں سے احرام باندھنا لازم ہے۔",
+        "id": "Batas wilayah yang ditetapkan untuk mulai berihram."
+      }
+    },
+    {
+      "id": "talbiyah",
+      "category": "supplication",
+      "arabic": "تلبية",
+      "arabicAliases": ["تلبية", "التلبية", "لبيك اللهم لبيك"],
+      "canonical": {
+        "ar": ["تلبية", "التلبية", "لبيك"],
+        "tr": ["telbiye", "Telbiye", "lebbeyk"],
+        "ur": ["تلبیہ", "لبیک"],
+        "id": ["talbiyah", "talbiyyah", "labbaik"],
+        "en": ["talbiyah", "talbiyyah"],
+        "bn": ["তালবিয়া", "লাব্বাইক"],
+        "fa": ["تلبیه", "لبیک"],
+        "ha": ["talbiyya", "labbaika"]
+      },
+      "forbiddenLiteralizations": ["fulfilling a request", "answering customer", "istek karşılama"],
+      "brief": {
+        "en": "Pilgrim chant recited after entering Ihram: 'Labbayk Allahumma Labbayk'.",
+        "tr": "İhrama girildikten sonra okunan 'Lebbeyk Allahümme lebbeyk' duası.",
+        "ar": "شعار الحج والعمرة: لبيك اللهم لبيك.",
+        "ur": "احرام کے بعد پڑھی جانے والی دعا: لبیک اللهم لبیک۔",
+        "id": "Bacaan doa yang diucapkan saat berihram: Labbaik Allahumma labbaik."
+      }
+    },
+    {
+      "id": "kaaba",
+      "category": "site",
+      "arabic": "الكعبة",
+      "arabicAliases": ["الكعبة", "كعبة", "الكعبة المشرفة", "البيت الحرام"],
+      "canonical": {
+        "ar": ["الكعبة", "كعبة"],
+        "tr": ["Kâbe", "Kabe", "kabe"],
+        "ur": ["کعبہ", "خانہ کعبہ"],
+        "id": ["Ka'bah", "Kabah", "Ka’bah"],
+        "en": ["Kaaba", "Ka'bah"],
+        "bn": ["কাবা"],
+        "fa": ["کعبه"],
+        "ha": ["Ka'aba", "Kaaba"]
+      },
+      "forbiddenLiteralizations": ["the cube building", "küp yapı"],
+      "brief": {
+        "en": "The sacred sanctuary at the center of Masjid al-Haram in Makkah.",
+        "tr": "Mescid-i Haram'ın merkezindeki kutsal yapı ve kıble.",
+        "ar": "البيت الحرام وقبلة المسلمين في وسط المسجد الحرام.",
+        "ur": "مسجد الحرام کے وسط میں مسلمانوں کا قبلہ۔",
+        "id": "Bangunan suci kiblat umat Islam di tengah Masjidil Haram."
+      }
+    },
+    {
+      "id": "hajar_al_aswad",
+      "category": "site",
+      "arabic": "الحجر الأسود",
+      "arabicAliases": ["الحجر الأسود", "حجر أسود", "الحجر الاسود"],
+      "canonical": {
+        "ar": ["الحجر الأسود", "الحجر الاسود"],
+        "tr": ["Hacerü'l-Esved", "Hacerül Esved", "Hacerülesved", "Hacer-i Esved"],
+        "ur": ["حجر اسود", "حجرِ اسود"],
+        "id": ["Hajar Aswad"],
+        "en": ["Hajar al-Aswad", "Black Stone"],
+        "bn": ["হাজরে আসওয়াদ"],
+        "fa": ["حجرالاسود"],
+        "ha": ["Hajarul Aswad"]
+      },
+      "forbiddenLiteralizations": ["dark pebble", "siyah çakıl"],
+      "brief": {
+        "en": "The sacred stone set in the eastern corner of the Kaaba marking the start of Tawaf.",
+        "tr": "Tavafın başlangıç ve bitiş noktasını işaret eden Kâbe köşesindeki kutsal taş.",
+        "ar": "الحجر المثبت في الركن الشرقي للكعبة ومنه يبدأ الطواف.",
+        "ur": "کعبہ کے مشرقی کونے میں نصب متبرک پتھر جہاں سے طواف شروع ہوتا ہے۔",
+        "id": "Batu suci di sudut timur Ka'bah sebagai titik awal tawaf."
+      }
+    },
+    {
+      "id": "maqam_ibrahim",
+      "category": "site",
+      "arabic": "مقام إبراهيم",
+      "arabicAliases": ["مقام إبراهيم", "مقام ابراهيم"],
+      "canonical": {
+        "ar": ["مقام إبراهيم", "مقام ابراهيم"],
+        "tr": ["Makâm-ı İbrahim", "Makam-ı İbrahim", "Makamı İbrahim", "Makam-i Ibrahim"],
+        "ur": ["مقام ابراہیم"],
+        "id": ["Maqam Ibrahim"],
+        "en": ["Maqam Ibrahim"],
+        "bn": ["মাকামে ইব্রাহিম"],
+        "fa": ["مقام ابراهیم"],
+        "ha": ["Makam Ibrahim"]
+      },
+      "forbiddenLiteralizations": ["Abraham's office", "İbrahim'in makamı ofisi"],
+      "brief": {
+        "en": "Monument facing the Kaaba where pilgrims pray two rak'ahs after Tawaf.",
+        "tr": "Tavaf sonrası iki rekât namaz kılınan Kâbe karşısındaki mübarek makam.",
+        "ar": "الموضع المواجه للكعبة الذي يُصلّى خلفه ركعتا الطواف.",
+        "ur": "کعبہ کے سامنے وہ مقام جہاں طواف کے بعد دو رکعت نفل پڑھی جاتی ہے۔",
+        "id": "Tempat berdiri Nabi Ibrahim di depan Ka'bah untuk shalat sunnah usai tawaf."
+      }
+    },
+    {
+      "id": "zamzam",
+      "category": "site",
+      "arabic": "زمزم",
+      "arabicAliases": ["زمزم", "ماء زمزم", "بئر زمزم"],
+      "canonical": {
+        "ar": ["زمزم"],
+        "tr": ["Zemzem", "zemzem"],
+        "ur": ["زمزم", "آب زمزم"],
+        "id": ["Zamzam", "zam-zam"],
+        "en": ["Zamzam"],
+        "bn": ["জমজম"],
+        "fa": ["زمزم"],
+        "ha": ["Zamzam"]
+      },
+      "forbiddenLiteralizations": ["tap water", "çeşme suyu"],
+      "brief": {
+        "en": "Sacred spring water inside Masjid al-Haram.",
+        "tr": "Mescid-i Haram içindeki mübarek su.",
+        "ar": "الماء المبارك داخل المسجد الحرام.",
+        "ur": "مسجد الحرام میں واقع متبرک چشمے کا پانی۔",
+        "id": "Air suci dari sumur Zamzam di Masjidil Haram."
+      }
+    },
+    {
+      "id": "safa_marwa",
+      "category": "site",
+      "arabic": "الصفا والمروة",
+      "arabicAliases": ["الصفا والمروة", "الصفا", "المروة", "صفا", "مروة"],
+      "canonical": {
+        "ar": ["الصفا", "المروة"],
+        "tr": ["Safa", "Merve"],
+        "ur": ["صفا", "مروہ"],
+        "id": ["Shafa", "Marwah", "Safa", "Marwa"],
+        "en": ["Safa", "Marwa"],
+        "bn": ["সাফা", "মারওয়া"],
+        "fa": ["صفا", "مروه"],
+        "ha": ["Safa", "Marwa"]
+      },
+      "forbiddenLiteralizations": ["purity and chivalry", "saflık ve yiğitlik"],
+      "brief": {
+        "en": "Two enclosed hills inside Masjid al-Haram between which Sa'y is performed.",
+        "tr": "Mescid-i Haram içinde aralarında sa'y yapılan iki tepe.",
+        "ar": "الجبلان اللذان يُؤدى بينهما السعي داخل المسجد الحرام.",
+        "ur": "مسجد الحرام کی دو پہاڑیاں جن کے درمیان سعی کی جاتی ہے۔",
+        "id": "Dua bukit tempat pelaksanaan ibadah sa'i di Masjidil Haram."
+      }
+    },
+    {
+      "id": "hady",
+      "category": "ritual",
+      "arabic": "هدي",
+      "arabicAliases": ["هدي", "الهدي", "ذبح الهدي", "أضاحي"],
+      "canonical": {
+        "ar": ["هدي", "الهدي"],
+        "tr": ["hedy", "Hedy", "kurban"],
+        "ur": ["ہدی", "قربانی"],
+        "id": ["hadyu", "dam", "kurban"],
+        "en": ["hady", "Hady"],
+        "bn": ["হাদী", "কুরবানি"],
+        "fa": ["هدی", "قربانی"],
+        "ha": ["hadiya", "hadaya"]
+      },
+      "forbiddenLiteralizations": ["gift box", "guidance", "hediye paketi", "hidayet"],
+      "brief": {
+        "en": "Sacrificial offering required in Tamattu and Qiran Hajj (often fulfilled via Adahi vouchers).",
+        "tr": "Temettu ve kıran haccında kesilen vacip kurban.",
+        "ar": "ما يُذبح تقرباً لله في الحج للمتمتع والقارن.",
+        "ur": "تمتع اور قران حج میں واجب قربانی۔",
+        "id": "Hewan sembelihan wajib bagi jemaah haji Tamattu atau Qiran."
+      }
+    },
+    {
+      "id": "tahallul",
+      "category": "ritual",
+      "arabic": "تحلل",
+      "arabicAliases": ["تحلل", "التحلل", "الحلق", "التقصير", "التحلل الأول", "التحلل الأكبر"],
+      "canonical": {
+        "ar": ["تحلل", "التحلل", "حلق", "تقصير"],
+        "tr": ["tehallül", "ihramdan çık", "tıraş", "taksir", "halk"],
+        "ur": ["تحلل", "حلق", "قصر"],
+        "id": ["tahallul", "tahalul"],
+        "en": ["tahallul", "Tahallul"],
+        "bn": ["তাহাল্লুল"],
+        "fa": ["تحلل", "تقصیر", "حلق"],
+        "ha": ["tahallul"]
+      },
+      "forbiddenLiteralizations": ["decomposition", "dissolution", "çözünme", "çürüme"],
+      "brief": {
+        "en": "Exiting the state of Ihram by shaving (Halq) or trimming hair (Taqsir).",
+        "tr": "Saç tıraşı (halk) veya kısaltma (taksir) ile ihramdan çıkış.",
+        "ar": "الخروج من الإحرام بالحلق أو التقصير.",
+        "ur": "بال منڈوا کر یا کتروا کر احرام سے باہر آنا۔",
+        "id": "Keluar dari keadaan ihram dengan mencukur atau memotong rambut."
+      }
+    },
+    {
+      "id": "masjid_al_haram",
+      "category": "site",
+      "arabic": "المسجد الحرام",
+      "arabicAliases": ["المسجد الحرام", "الحرم المكي", "الحرم"],
+      "canonical": {
+        "ar": ["المسجد الحرام", "الحرم"],
+        "tr": ["Mescid-i Haram", "Mescid-i Harâm", "Mescidi Haram", "Harem"],
+        "ur": ["مسجد الحرام", "حرم"],
+        "id": ["Masjidil Haram"],
+        "en": ["Masjid al-Haram", "Grand Mosque"],
+        "bn": ["মসজিদুল হারাম"],
+        "fa": ["مسجدالحرام"],
+        "ha": ["Masallacin Harami", "Masjid al-Haram"]
+      },
+      "forbiddenLiteralizations": ["forbidden mosque", "yasak cami"],
+      "brief": {
+        "en": "The Sacred Mosque in Makkah surrounding the Kaaba.",
+        "tr": "Mekke'de Kâbe'yi çevreleyen kutsal mescit.",
+        "ar": "أعظم مسجد في الإسلام ويضم الكعبة المشرفة في مكة المكرمة.",
+        "ur": "مکہ مکرمہ کی مقدس مسجد جس کے وسط میں خانہ کعبہ ہے۔",
+        "id": "Masjid suci utama di Makkah yang mengelilingi Ka'bah."
+      }
+    },
+    {
+      "id": "masjid_an_nabawi",
+      "category": "site",
+      "arabic": "المسجد النبوي",
+      "arabicAliases": ["المسجد النبوي", "الحرم النبوي", "الحرم المدني"],
+      "canonical": {
+        "ar": ["المسجد النبوي", "الحرم النبوي"],
+        "tr": ["Mescid-i Nebevî", "Mescid-i Nebevi", "Mescidi Nebevi"],
+        "ur": ["مسجد نبوی", "مسجدِ نبوی"],
+        "id": ["Masjid Nabawi"],
+        "en": ["Masjid an-Nabawi", "Prophet's Mosque"],
+        "bn": ["মসজিদে নববী"],
+        "fa": ["مسجدالنبی"],
+        "ha": ["Masallacin Annabi", "Masjid an-Nabawi"]
+      },
+      "forbiddenLiteralizations": ["prophetic building", "peygamberlik binası"],
+      "brief": {
+        "en": "The Prophet's Mosque in Madinah.",
+        "tr": "Medine-i Münevvere'deki Peygamber Mescidi.",
+        "ar": "مسجد رسول الله صلى الله عليه وسلم في المدينة المنورة.",
+        "ur": "مدینہ منورہ میں رسول اللہ ﷺ کی مسجد۔",
+        "id": "Masjid Nabi Muhammad SAW di Madinah."
+      }
+    },
+    {
+      "id": "rawdah",
+      "category": "site",
+      "arabic": "الروضة الشريفة",
+      "arabicAliases": ["الروضة الشريفة", "الروضة", "روضة"],
+      "canonical": {
+        "ar": ["الروضة", "الروضة الشريفة"],
+        "tr": ["Ravza-i Mutahhara", "Ravza", "Ravza-i Şerife"],
+        "ur": ["روضہ", "ریاض الجنہ"],
+        "id": ["Raudhah", "Raudah"],
+        "en": ["Rawdah", "Riyadh al-Jannah"],
+        "bn": ["রওজা", "রিয়াজুল জান্নাহ"],
+        "fa": ["روضه"],
+        "ha": ["Raudah"]
+      },
+      "forbiddenLiteralizations": ["kindergarten", "anaokulu", "kreş"],
+      "brief": {
+        "en": "Blessed area inside Masjid an-Nabawi (requires Nusuk permit).",
+        "tr": "Mescid-i Nebevî içindeki kutsal bölüm (Nusuk randevusu gerekir).",
+        "ar": "المنطقة المباركة بين المنبر والحجرة النبوية في المسجد النبوي.",
+        "ur": "مسجد نبوی کا متبرک حصہ جس کے لیے نسک پرمٹ درکار ہوتا ہے۔",
+        "id": "Area mulia di dalam Masjid Nabawi (memerlukan izin Nusuk)."
+      }
+    },
+    {
+      "id": "umrah",
+      "category": "pillar",
+      "arabic": "عمرة",
+      "arabicAliases": ["عمرة", "العمرة", "معتمر", "معتمرين"],
+      "canonical": {
+        "ar": ["عمرة", "العمرة"],
+        "tr": ["umre", "Umre"],
+        "ur": ["عمرہ"],
+        "id": ["umrah", "umroh"],
+        "en": ["Umrah", "umrah"],
+        "bn": ["উমরাহ", "ওমরাহ"],
+        "fa": ["عمره"],
+        "ha": ["Umra"]
+      },
+      "forbiddenLiteralizations": ["lifespan", "yaşam süresi", "ömür"],
+      "brief": {
+        "en": "The lesser pilgrimage performed in Makkah any time of the year.",
+        "tr": "Yılın her zamanı yapılabilen ihram, tavaf ve sa'y ibadeti.",
+        "ar": "زيارة البيت الحرام للطواف والسعي بإحرام في أي وقت من السنة.",
+        "ur": "سال کے کسی بھی وقت احرام، طواف اور سعی کی عبادت۔",
+        "id": "Ibadah ziarah ke Makkah dengan ihram, tawaf, dan sa'i."
+      }
+    },
+    {
+      "id": "hajj",
+      "category": "pillar",
+      "arabic": "حج",
+      "arabicAliases": ["حج", "الحج", "حاج", "حجاج"],
+      "canonical": {
+        "ar": ["حج", "الحج", "حاج", "حجاج"],
+        "tr": ["hac", "Hac", "hacı"],
+        "ur": ["حج", "حاجی"],
+        "id": ["haji", "Haji"],
+        "en": ["Hajj", "hajj"],
+        "bn": ["হজ", "হজ্জ"],
+        "fa": ["حج"],
+        "ha": ["Hajji"]
+      },
+      "forbiddenLiteralizations": ["argument", "debate", "tartışma", "kanıtlama"],
+      "brief": {
+        "en": "The annual Islamic pilgrimage to Makkah in Dhul-Hijjah.",
+        "tr": "Zilhicce ayında Mekke ve meşairde eda edilen farz ibadet.",
+        "ar": "الركن الخامس من أركان الإسلام في شهر ذي الحجة.",
+        "ur": "ذوالحجہ میں ادا کیا جانے والا اسلام کا پانچواں رکن۔",
+        "id": "Rukun Islam kelima yang dilaksanakan pada bulan Dzulhijjah."
+      }
+    },
+    {
+      "id": "shawt",
+      "category": "ritual",
+      "arabic": "شوط",
+      "arabicAliases": ["شوط", "أشواط", "الشوط", "اشواط"],
+      "canonical": {
+        "ar": ["شوط", "أشواط"],
+        "tr": ["şavt", "şevt", "Şavt"],
+        "ur": ["چکر", "شوط"],
+        "id": ["putaran", "syauth"],
+        "en": ["shawt", "circuit", "round", "lap"],
+        "bn": ["চক্কর", "শাওত"],
+        "fa": ["شوط", "دور"],
+        "ha": ["zagaye", "shawt"]
+      },
+      "forbiddenLiteralizations": ["football half", "maç devresi", "yarı"],
+      "brief": {
+        "en": "A single circuit in Tawaf or one leg between Safa and Marwa in Sa'y.",
+        "tr": "Tavafta Kâbe etrafındaki bir tam dönüş veya sa'yde tek yön gidiş.",
+        "ar": "دورة واحدة في الطواف أو المسافة بين الصفا والمروة في السعي.",
+        "ur": "طواف کا ایک پورا چکر یا سعی کا ایک پھیرا۔",
+        "id": "Satu putaran dalam tawaf atau satu lintasan dalam sa'i."
+      }
+    },
+    {
+      "id": "wuquf",
+      "category": "pillar",
+      "arabic": "وقوف",
+      "arabicAliases": ["وقوف", "الوقوف", "نقف", "يقفون", "وقفة"],
+      "canonical": {
+        "ar": ["وقوف", "الوقوف"],
+        "tr": ["vakfe", "Vakfe"],
+        "ur": ["وقوف"],
+        "id": ["wukuf", "Wukuf"],
+        "en": ["wuquf", "Wuquf", "standing"],
+        "bn": ["উকুফ", "অবস্থান"],
+        "fa": ["وقوف"],
+        "ha": ["tsayuwa", "wukufi"]
+      },
+      "forbiddenLiteralizations": ["parking lot", "car parking", "otopark", "araç parkı"],
+      "brief": {
+        "en": "The ritual standing in prayer and supplication at Arafat (or Muzdalifah).",
+        "tr": "Arafat veya Müzdelife'de dua ve niyetle bekleyiş ibadeti.",
+        "ar": "الوجود والدعاء في صعيد عرفات أو مزدلفة أثناء الحج.",
+        "ur": "عرفات یا مزدلفہ میں دعا اور عبادت کے لیے ٹھہرنا۔",
+        "id": "Berdiam dan berdoa di Arafah atau Muzdalifah sebagai rukun haji."
+      }
+    },
+    {
+      "id": "nusuk",
+      "category": "ritual",
+      "arabic": "نسك",
+      "arabicAliases": ["نسك", "تصريح نسك", "تطبيق نسك", "منسك", "مناسك"],
+      "canonical": {
+        "ar": ["نسك", "مناسك"],
+        "tr": ["Nusuk", "menasik", "Menâsik"],
+        "ur": ["نسک", "مناسک"],
+        "id": ["Nusuk", "manasik"],
+        "en": ["Nusuk", "manasik", "Manasik"],
+        "bn": ["নুসুক", "মানাসিক"],
+        "fa": ["نسک", "مناسک"],
+        "ha": ["Nusuk", "manasiki"]
+      },
+      "forbiddenLiteralizations": ["asceticism app", "sofistlik"],
+      "brief": {
+        "en": "Hajj/Umrah rituals (Manasik) and Saudi Arabia's official Nusuk permit platform.",
+        "tr": "Hac/umre ibadetleri (menasik) ve Suudi resmi Nusuk izin platformu.",
+        "ar": "شعائر الحج والعمرة والمنصة الرسمية للتصاريح.",
+        "ur": "حج و عمرہ کے مناسک اور سرکاری اجازت نامے کا پلیٹ فارم۔",
+        "id": "Rangkaian ibadah haji/umrah dan aplikasi izin resmi Nusuk."
+      }
+    }
+  ]
+}

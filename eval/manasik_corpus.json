@@ -1,0 +1,216 @@
+{
+  "version": "1.0.0",
+  "description": "30-sentence Hajj & Umrah Manasik translation evaluation corpus (Arabic -> TR, UR, ID, EN)",
+  "cases": [
+    {
+      "id": "AR_TR_01",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "أين يقع الميقات لندخل في الإحرام ونبدأ التلبية؟",
+      "expectedTermIds": ["miqat", "ihram", "talbiyah"]
+    },
+    {
+      "id": "AR_TR_02",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "نبدأ الطواف حول الكعبة من جهة الحجر الأسود سبعة أشواط.",
+      "expectedTermIds": ["tawaf", "kaaba", "hajar_al_aswad", "shawt"]
+    },
+    {
+      "id": "AR_TR_03",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "بعد صلاة ركعتين خلف مقام إبراهيم اشربوا من ماء زمزم.",
+      "expectedTermIds": ["maqam_ibrahim", "zamzam"]
+    },
+    {
+      "id": "AR_TR_04",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "نتجه الآن إلى المسعى لأداء السعي بين الصفا والمروة.",
+      "expectedTermIds": ["say", "safa_marwa"]
+    },
+    {
+      "id": "AR_TR_05",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "في يوم التاسع يكون الوقوف في عرفات ثم النفرة إلى مزدلفة.",
+      "expectedTermIds": ["wuquf", "arafat", "muzdalifah"]
+    },
+    {
+      "id": "AR_TR_06",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "غداً نتوجه من مخيم منى إلى الجمرات لرمي جمرة العقبة.",
+      "expectedTermIds": ["mina", "jamarat"]
+    },
+    {
+      "id": "AR_TR_07",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "بعد ذبح الهدي يحصل التحلل بالحلق أو التقصير.",
+      "expectedTermIds": ["hady", "tahallul"]
+    },
+    {
+      "id": "AR_TR_08",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "هل لديك تصريح نسك لدخول الروضة الشريفة في المسجد النبوي؟",
+      "expectedTermIds": ["nusuk", "rawdah", "masjid_an_nabawi"]
+    },
+    {
+      "id": "AR_TR_09",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "هذه بوابة المسجد الحرام المخصصة للمعتمرين لأداء العمرة.",
+      "expectedTermIds": ["masjid_al_haram", "umrah"]
+    },
+    {
+      "id": "AR_TR_10",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "احمل المظلة واشرب الماء بكثرة خلال مناسك الحج في منى.",
+      "expectedTermIds": ["nusuk", "hajj", "mina"]
+    },
+    {
+      "id": "AR_UR_01",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "من فضلك أين نقطة الميقات لعقد الإحرام للعمرة؟",
+      "expectedTermIds": ["miqat", "ihram", "umrah"]
+    },
+    {
+      "id": "AR_UR_02",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "أتممنا الطواف سبعة أشواط والآن نصلي عند مقام إبراهيم.",
+      "expectedTermIds": ["tawaf", "shawt", "maqam_ibrahim"]
+    },
+    {
+      "id": "AR_UR_03",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "مدخل السعي بين الصفا والمروة في الطابق الأول مزدحم قليلاً.",
+      "expectedTermIds": ["say", "safa_marwa"]
+    },
+    {
+      "id": "AR_UR_04",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "الحافلات تنقل الحجاج من عرفات إلى مزدلفة بعد الغروب.",
+      "expectedTermIds": ["hajj", "arafat", "muzdalifah"]
+    },
+    {
+      "id": "AR_UR_05",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "لا تذهب إلى الجمرات وقت الظهيرة بسبب الحرارة الشديدة في منى.",
+      "expectedTermIds": ["jamarat", "mina"]
+    },
+    {
+      "id": "AR_UR_06",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "بعد التحلل من الإحرام يمكنك لبس ثيابك العادية.",
+      "expectedTermIds": ["tahallul", "ihram"]
+    },
+    {
+      "id": "AR_UR_07",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "نقطة توزيع ماء زمزم تقع قرب بوابة المسجد الحرام.",
+      "expectedTermIds": ["zamzam", "masjid_al_haram"]
+    },
+    {
+      "id": "AR_ID_01",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "سنمر بالميقات بعد ساعة فاستعدوا للإحرام والتلبية.",
+      "expectedTermIds": ["miqat", "ihram", "talbiyah"]
+    },
+    {
+      "id": "AR_ID_02",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "الخط الأخضر يشير إلى بداية الطواف عند الحجر الأسود.",
+      "expectedTermIds": ["tawaf", "hajar_al_aswad"]
+    },
+    {
+      "id": "AR_ID_03",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "تأكد من إتمام سبعة أشواط في السعي بين الصفا والمروة.",
+      "expectedTermIds": ["shawt", "say", "safa_marwa"]
+    },
+    {
+      "id": "AR_ID_04",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "الوقوف في عرفات والمبيت في مزدلفة من أهم أعمال الحج.",
+      "expectedTermIds": ["wuquf", "arafat", "muzdalifah", "hajj"]
+    },
+    {
+      "id": "AR_ID_05",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "طريق المشاة من مخيم منى إلى الجمرات مظلل ومبرد بالرذاذ.",
+      "expectedTermIds": ["mina", "jamarat"]
+    },
+    {
+      "id": "AR_ID_06",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "أبرز باركود نسك عند بوابة الروضة الشريفة في المسجد النبوي.",
+      "expectedTermIds": ["nusuk", "rawdah", "masjid_an_nabawi"]
+    },
+    {
+      "id": "AR_ID_07",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "تم توثيق الهدي عبر المنصة الرسمية قبل التحلل.",
+      "expectedTermIds": ["hady", "tahallul"]
+    },
+    {
+      "id": "AR_EN_01",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "يرجى المحافظة على الإحرام حتى نتم الطواف والسعي.",
+      "expectedTermIds": ["ihram", "tawaf", "say"]
+    },
+    {
+      "id": "AR_EN_02",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "ننتظر عند ممر الكعبة باتجاه الحجر الأسود ومقام إبراهيم.",
+      "expectedTermIds": ["kaaba", "hajar_al_aswad", "maqam_ibrahim"]
+    },
+    {
+      "id": "AR_EN_03",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "اجمع الحصى في مزدلفة قبل التوجه إلى منى والجمرات.",
+      "expectedTermIds": ["muzdalifah", "mina", "jamarat"]
+    },
+    {
+      "id": "AR_EN_04",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "الوقوف بعرفات يبدأ بعد الزوال حتى غروب الشمس.",
+      "expectedTermIds": ["wuquf", "arafat"]
+    },
+    {
+      "id": "AR_EN_05",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "افتح تطبيق نسك لإظهار تصريح العمرة ودخول المسجد الحرام.",
+      "expectedTermIds": ["nusuk", "umrah", "masjid_al_haram"]
+    },
+    {
+      "id": "AR_EN_06",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "تذوّق ماء زمزم بعد إتمام مناسك الطواف والتحلل.",
+      "expectedTermIds": ["zamzam", "nusuk", "tawaf", "tahallul"]
+    }
+  ]
+}
