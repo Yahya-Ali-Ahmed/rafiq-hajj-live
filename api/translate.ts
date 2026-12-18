@@ -163,20 +163,36 @@ export async function handleTranslateRequest(
         };
       }
 
-      const response = await ai.models.generateContent({
-        model,
-        contents: [{ role: "user", parts }],
-        config: {
-          systemInstruction: sysInstruction,
-          temperature: 0,
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: Type.OBJECT,
-            properties,
-            required: ["sourceTranscript", "translatedText"],
-          },
-        },
-      });
+      let response: Awaited<ReturnType<typeof ai.models.generateContent>> | null = null;
+      let lastErr: unknown = null;
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          response = await ai.models.generateContent({
+            model: attempt === 3 ? "gemini-flash-latest" : model,
+            contents: [{ role: "user", parts }],
+            config: {
+              systemInstruction: sysInstruction,
+              temperature: 0,
+              responseMimeType: "application/json",
+              responseSchema: {
+                type: Type.OBJECT,
+                properties,
+                required: ["sourceTranscript", "translatedText"],
+              },
+            },
+          });
+          break;
+        } catch (e) {
+          lastErr = e;
+          const m = e instanceof Error ? e.message : String(e);
+          if (m.includes("503") || m.includes("429") || m.includes("UNAVAILABLE")) {
+            await new Promise((r) => setTimeout(r, attempt * 1000));
+            continue;
+          }
+          throw e;
+        }
+      }
+      if (!response) throw lastErr ?? new Error("Upstream Gemini unavailable");
 
       const parsed = JSON.parse(response.text || "{}") as {
         sourceTranscript?: string;

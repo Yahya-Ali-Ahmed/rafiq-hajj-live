@@ -1,0 +1,1125 @@
+{
+  "summary": {
+    "totalExpected": 80,
+    "totalPreserved": 79,
+    "sentencePass": 29,
+    "totalForbidden": 0,
+    "p50": 5043,
+    "p95": 37444,
+    "meanLatency": 7197,
+    "avgInTok": 281,
+    "avgOutTok": 30,
+    "costPerQueryUsd": 0.00015930000000000002
+  },
+  "byLang": [
+    {
+      "lang": "tr",
+      "count": 10,
+      "termAccuracyPct": "100.0",
+      "sentencePassPct": "100.0",
+      "p50Ms": 5702,
+      "p95Ms": 37444
+    },
+    {
+      "lang": "ur",
+      "count": 7,
+      "termAccuracyPct": "100.0",
+      "sentencePassPct": "100.0",
+      "p50Ms": 5356,
+      "p95Ms": 8185
+    },
+    {
+      "lang": "id",
+      "count": 7,
+      "termAccuracyPct": "100.0",
+      "sentencePassPct": "100.0",
+      "p50Ms": 3840,
+      "p95Ms": 6020
+    },
+    {
+      "lang": "en",
+      "count": 6,
+      "termAccuracyPct": "94.4",
+      "sentencePassPct": "83.3",
+      "p50Ms": 3914,
+      "p95Ms": 50600
+    }
+  ],
+  "baselineRows": [
+    {
+      "id": "AR_TR_01",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "أين يقع الميقات لندخل في الإحرام ونبدأ التلبية؟",
+      "expectedTermIds": [
+        "miqat",
+        "ihram",
+        "talbiyah"
+      ],
+      "translatedText": "İhrama girmek ve telbiye getirmek için mikat yeri nerededir?",
+      "latencyMs": 3877,
+      "inputTokens": 36,
+      "outputTokens": 29,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "ihram",
+          "miqat",
+          "talbiyah"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_TR_02",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "نبدأ الطواف حول الكعبة من جهة الحجر الأسود سبعة أشواط.",
+      "expectedTermIds": [
+        "tawaf",
+        "kaaba",
+        "hajar_al_aswad",
+        "shawt"
+      ],
+      "translatedText": "Kabe etrafındaki tavafa Hacerülesved hizasından başlayarak yedi şant (tur) yaparız.",
+      "latencyMs": 6583,
+      "inputTokens": 36,
+      "outputTokens": 36,
+      "verification": {
+        "expectedCount": 4,
+        "preserved": [
+          "tawaf",
+          "kaaba",
+          "hajar_al_aswad"
+        ],
+        "missed": [
+          "shawt"
+        ],
+        "forbiddenHits": [],
+        "passed": false
+      }
+    },
+    {
+      "id": "AR_TR_03",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "بعد صلاة ركعتين خلف مقام إبراهيم اشربوا من ماء زمزم.",
+      "expectedTermIds": [
+        "maqam_ibrahim",
+        "zamzam"
+      ],
+      "translatedText": "İbrahim Makamı'nın arkasında iki rekat namaz kıldıktan sonra zemzem suyu için.",
+      "latencyMs": 4889,
+      "inputTokens": 36,
+      "outputTokens": 32,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "zamzam"
+        ],
+        "missed": [
+          "maqam_ibrahim"
+        ],
+        "forbiddenHits": [],
+        "passed": false
+      }
+    },
+    {
+      "id": "AR_UR_01",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "من فضلك أين نقطة الميقات لعقد الإحرام للعمرة؟",
+      "expectedTermIds": [
+        "miqat",
+        "ihram",
+        "umrah"
+      ],
+      "translatedText": "براہ کرم بتائیے کہ عمرے کے احرام کے لیے میقات کی جگہ کہاں ہے؟",
+      "latencyMs": 3121,
+      "inputTokens": 34,
+      "outputTokens": 33,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "ihram",
+          "miqat"
+        ],
+        "missed": [
+          "umrah"
+        ],
+        "forbiddenHits": [],
+        "passed": false
+      }
+    },
+    {
+      "id": "AR_UR_02",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "أتممنا الطواف سبعة أشواط والآن نصلي عند مقام إبراهيم.",
+      "expectedTermIds": [
+        "tawaf",
+        "shawt",
+        "maqam_ibrahim"
+      ],
+      "translatedText": "ہم نے سات پھیرے طواف مکمل کر لیا ہے اور اب مقامِ ابراہیم پر نماز پڑھ رہے ہیں۔",
+      "latencyMs": 4972,
+      "inputTokens": 35,
+      "outputTokens": 32,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "tawaf",
+          "maqam_ibrahim"
+        ],
+        "missed": [
+          "shawt"
+        ],
+        "forbiddenHits": [],
+        "passed": false
+      }
+    },
+    {
+      "id": "AR_UR_03",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "مدخل السعي بين الصفا والمروة في الطابق الأول مزدحم قليلاً.",
+      "expectedTermIds": [
+        "say",
+        "safa_marwa"
+      ],
+      "translatedText": "پہلی منزل پر صفا اور مروہ کے درمیان سعی کا داخلی راستہ تھوڑا سا ہجوم والا ہے۔",
+      "latencyMs": 3826,
+      "inputTokens": 34,
+      "outputTokens": 35,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "say",
+          "safa_marwa"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_ID_01",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "سنمر بالميقات بعد ساعة فاستعدوا للإحرام والتلبية.",
+      "expectedTermIds": [
+        "miqat",
+        "ihram",
+        "talbiyah"
+      ],
+      "translatedText": "Kita akan melewati miqat dalam satu jam lagi, maka bersiaplah untuk berihram dan bertalbiyah.",
+      "latencyMs": 6484,
+      "inputTokens": 32,
+      "outputTokens": 33,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "ihram",
+          "miqat",
+          "talbiyah"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_ID_02",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "الخط الأخضر يشير إلى بداية الطواف عند الحجر الأسود.",
+      "expectedTermIds": [
+        "tawaf",
+        "hajar_al_aswad"
+      ],
+      "translatedText": "Garis hijau menunjukkan awal tawaf di Hajar Aswad.",
+      "latencyMs": 589,
+      "inputTokens": 31,
+      "outputTokens": 23,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "tawaf",
+          "hajar_al_aswad"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_ID_03",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "تأكد من إتمام سبعة أشواط في السعي بين الصفا والمروة.",
+      "expectedTermIds": [
+        "shawt",
+        "say",
+        "safa_marwa"
+      ],
+      "translatedText": "Pastikan untuk menyelesaikan tujuh putaran sa'i antara Safa dan Marwah.",
+      "latencyMs": 7175,
+      "inputTokens": 36,
+      "outputTokens": 27,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "say",
+          "safa_marwa",
+          "shawt"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_EN_01",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "يرجى المحافظة على الإحرام حتى نتم الطواف والسعي.",
+      "expectedTermIds": [
+        "ihram",
+        "tawaf",
+        "say"
+      ],
+      "translatedText": "Please maintain the state of Ihram until we complete Tawaf and Sa'i.",
+      "latencyMs": 2511,
+      "inputTokens": 33,
+      "outputTokens": 27,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "ihram",
+          "tawaf",
+          "say"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_EN_02",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "ننتظر عند ممر الكعبة باتجاه الحجر الأسود ومقام إبراهيم.",
+      "expectedTermIds": [
+        "kaaba",
+        "hajar_al_aswad",
+        "maqam_ibrahim"
+      ],
+      "translatedText": "We are waiting at the Kaaba passageway towards the Black Stone and Maqam Ibrahim.",
+      "latencyMs": 4465,
+      "inputTokens": 35,
+      "outputTokens": 29,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "kaaba",
+          "hajar_al_aswad",
+          "maqam_ibrahim"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_EN_03",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "اجمع الحصى في مزدلفة قبل التوجه إلى منى والجمرات.",
+      "expectedTermIds": [
+        "muzdalifah",
+        "mina",
+        "jamarat"
+      ],
+      "translatedText": "Gather the pebbles in Muzdalifah before heading to Mina and the Jamarat.",
+      "latencyMs": 5747,
+      "inputTokens": 32,
+      "outputTokens": 26,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "muzdalifah",
+          "jamarat",
+          "mina"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    }
+  ],
+  "rafiqRows": [
+    {
+      "id": "AR_TR_01",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "أين يقع الميقات لندخل في الإحرام ونبدأ التلبية؟",
+      "expectedTermIds": [
+        "miqat",
+        "ihram",
+        "talbiyah"
+      ],
+      "translatedText": "İhrama girip telbiye getirmeye başlamak için mikât nerede yer almaktadır?",
+      "latencyMs": 1281,
+      "inputTokens": 296,
+      "outputTokens": 31,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "ihram",
+          "miqat",
+          "talbiyah"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_TR_02",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "نبدأ الطواف حول الكعبة من جهة الحجر الأسود سبعة أشواط.",
+      "expectedTermIds": [
+        "tawaf",
+        "kaaba",
+        "hajar_al_aswad",
+        "shawt"
+      ],
+      "translatedText": "Kâbe çevresindeki tavafımıza Hacerü'l-Esved yönünden yedi şavt olarak başlıyoruz.",
+      "latencyMs": 6779,
+      "inputTokens": 296,
+      "outputTokens": 37,
+      "verification": {
+        "expectedCount": 4,
+        "preserved": [
+          "tawaf",
+          "kaaba",
+          "hajar_al_aswad",
+          "shawt"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_TR_03",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "بعد صلاة ركعتين خلف مقام إبراهيم اشربوا من ماء زمزم.",
+      "expectedTermIds": [
+        "maqam_ibrahim",
+        "zamzam"
+      ],
+      "translatedText": "Makâm-ı İbrahim arkasında iki rekât namaz kıldıktan sonra Zemzem suyundan içiniz.",
+      "latencyMs": 5894,
+      "inputTokens": 296,
+      "outputTokens": 34,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "maqam_ibrahim",
+          "zamzam"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_TR_04",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "نتجه الآن إلى المسعى لأداء السعي بين الصفا والمروة.",
+      "expectedTermIds": [
+        "say",
+        "safa_marwa"
+      ],
+      "translatedText": "Şimdi Safa ve Mervâ arasında sa'y yapmak üzere mes'a alanına doğru ilerliyoruz.",
+      "latencyMs": 7687,
+      "inputTokens": 292,
+      "outputTokens": 34,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "say",
+          "safa_marwa"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_TR_05",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "في يوم التاسع يكون الوقوف في عرفات ثم النفرة إلى مزدلفة.",
+      "expectedTermIds": [
+        "wuquf",
+        "arafat",
+        "muzdalifah"
+      ],
+      "translatedText": "Dokuzuncu gün Arafat'ta vakfe yapılır, ardından Müzdelife'ye hareket edilir.",
+      "latencyMs": 37444,
+      "inputTokens": 293,
+      "outputTokens": 33,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "arafat",
+          "muzdalifah",
+          "wuquf"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_TR_06",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "غداً نتوجه من مخيم منى إلى الجمرات لرمي جمرة العقبة.",
+      "expectedTermIds": [
+        "mina",
+        "jamarat"
+      ],
+      "translatedText": "Yarın Mina çadırından cemerat bölgesine Akabe cemresini taşlamak için hareket edeceğiz.",
+      "latencyMs": 5128,
+      "inputTokens": 296,
+      "outputTokens": 29,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "jamarat",
+          "mina"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_TR_07",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "بعد ذبح الهدي يحصل التحلل بالحلق أو التقصير.",
+      "expectedTermIds": [
+        "hady",
+        "tahallul"
+      ],
+      "translatedText": "Hedy kurbanı kesildikten sonra tıraş olmak veya saç kısaltmak suretiyle tehallül gerçekleşir.",
+      "latencyMs": 5177,
+      "inputTokens": 291,
+      "outputTokens": 37,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "hady",
+          "tahallul"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_TR_08",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "هل لديك تصريح نسك لدخول الروضة الشريفة في المسجد النبوي؟",
+      "expectedTermIds": [
+        "nusuk",
+        "rawdah",
+        "masjid_an_nabawi"
+      ],
+      "translatedText": "Mescid-i Nebevî'deki Ravza-i Mutahhara'ya girmek için Nusuk izniniz var mı?",
+      "latencyMs": 3846,
+      "inputTokens": 297,
+      "outputTokens": 40,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "masjid_an_nabawi",
+          "rawdah",
+          "nusuk"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_TR_09",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "هذه بوابة المسجد الحرام المخصصة للمعتمرين لأداء العمرة.",
+      "expectedTermIds": [
+        "masjid_al_haram",
+        "umrah"
+      ],
+      "translatedText": "Bu kapı, umre yapmak üzere gelenler için ayrılmış Mescid-i Haram kapısıdır.",
+      "latencyMs": 6583,
+      "inputTokens": 293,
+      "outputTokens": 33,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "masjid_al_haram",
+          "umrah"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_TR_10",
+      "sourceLang": "ar",
+      "targetLang": "tr",
+      "sourceText": "احمل المظلة واشرب الماء بكثرة خلال مناسك الحج في منى.",
+      "expectedTermIds": [
+        "nusuk",
+        "hajj",
+        "mina"
+      ],
+      "translatedText": "Mina'daki hac nusuku sırasında şemsiyenizi alın ve bol bol su için.",
+      "latencyMs": 5702,
+      "inputTokens": 296,
+      "outputTokens": 30,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "mina",
+          "hajj",
+          "nusuk"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_UR_01",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "من فضلك أين نقطة الميقات لعقد الإحرام للعمرة؟",
+      "expectedTermIds": [
+        "miqat",
+        "ihram",
+        "umrah"
+      ],
+      "translatedText": "براہ کرم بتائیں عمرہ کے لیے احرام باندھنے کی میقات کہاں ہے؟",
+      "latencyMs": 1345,
+      "inputTokens": 269,
+      "outputTokens": 32,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "ihram",
+          "miqat",
+          "umrah"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_UR_02",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "أتممنا الطواف سبعة أشواط والآن نصلي عند مقام إبراهيم.",
+      "expectedTermIds": [
+        "tawaf",
+        "shawt",
+        "maqam_ibrahim"
+      ],
+      "translatedText": "ہم نے سات چکر طواف مکمل کر لیا ہے اور اب ہم مقام ابراہیم پر نماز پڑھ رہے ہیں۔",
+      "latencyMs": 5356,
+      "inputTokens": 270,
+      "outputTokens": 32,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "tawaf",
+          "maqam_ibrahim",
+          "shawt"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_UR_03",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "مدخل السعي بين الصفا والمروة في الطابق الأول مزدحم قليلاً.",
+      "expectedTermIds": [
+        "say",
+        "safa_marwa"
+      ],
+      "translatedText": "صفا اور مروہ کے درمیان سعی کا داخلی دروازہ پہلی منزل پر تھوڑا سا ہجوم والا ہے۔",
+      "latencyMs": 6478,
+      "inputTokens": 269,
+      "outputTokens": 29,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "say",
+          "safa_marwa"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_UR_04",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "الحافلات تنقل الحجاج من عرفات إلى مزدلفة بعد الغروب.",
+      "expectedTermIds": [
+        "hajj",
+        "arafat",
+        "muzdalifah"
+      ],
+      "translatedText": "بسیں غروب آفتاب کے بعد حجاج کرام کو عرفات سے مزدلفہ منتقل کرتی ہیں۔",
+      "latencyMs": 3841,
+      "inputTokens": 268,
+      "outputTokens": 33,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "arafat",
+          "muzdalifah",
+          "hajj"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_UR_05",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "لا تذهب إلى الجمرات وقت الظهيرة بسبب الحرارة الشديدة في منى.",
+      "expectedTermIds": [
+        "jamarat",
+        "mina"
+      ],
+      "translatedText": "شدید گرمی کی وجہ سے دوپہر کے وقت جمرات کی طرف مت جائیں منیٰ میں۔",
+      "latencyMs": 8185,
+      "inputTokens": 270,
+      "outputTokens": 33,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "jamarat",
+          "mina"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_UR_06",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "بعد التحلل من الإحرام يمكنك لبس ثيابك العادية.",
+      "expectedTermIds": [
+        "tahallul",
+        "ihram"
+      ],
+      "translatedText": "احرام سے تحلل کے بعد آپ اپنے عام کپڑے پہن سکتے ہیں۔",
+      "latencyMs": 3207,
+      "inputTokens": 267,
+      "outputTokens": 26,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "ihram",
+          "tahallul"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_UR_07",
+      "sourceLang": "ar",
+      "targetLang": "ur",
+      "sourceText": "نقطة توزيع ماء زمزم تقع قرب بوابة المسجد الحرام.",
+      "expectedTermIds": [
+        "zamzam",
+        "masjid_al_haram"
+      ],
+      "translatedText": "زمزم کی تقسیم کا پوائنٹ مسجد الحرام کے دروازے کے قریب واقع ہے۔",
+      "latencyMs": 6339,
+      "inputTokens": 267,
+      "outputTokens": 28,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "zamzam",
+          "masjid_al_haram"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_ID_01",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "سنمر بالميقات بعد ساعة فاستعدوا للإحرام والتلبية.",
+      "expectedTermIds": [
+        "miqat",
+        "ihram",
+        "talbiyah"
+      ],
+      "translatedText": "Kita akan melewati miqat dalam waktu satu jam, maka bersiaplah untuk ihram dan talbiyah.",
+      "latencyMs": 4963,
+      "inputTokens": 274,
+      "outputTokens": 32,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "ihram",
+          "miqat",
+          "talbiyah"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_ID_02",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "الخط الأخضر يشير إلى بداية الطواف عند الحجر الأسود.",
+      "expectedTermIds": [
+        "tawaf",
+        "hajar_al_aswad"
+      ],
+      "translatedText": "Garis hijau menunjukkan awal tawaf di Hajar Aswad.",
+      "latencyMs": 2826,
+      "inputTokens": 273,
+      "outputTokens": 23,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "tawaf",
+          "hajar_al_aswad"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_ID_03",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "تأكد من إتمام سبعة أشواط في السعي بين الصفا والمروة.",
+      "expectedTermIds": [
+        "shawt",
+        "say",
+        "safa_marwa"
+      ],
+      "translatedText": "Pastikan untuk merampungkan tujuh putaran dalam sa'i antara Shafa.",
+      "latencyMs": 5564,
+      "inputTokens": 278,
+      "outputTokens": 27,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "say",
+          "safa_marwa",
+          "shawt"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_ID_04",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "الوقوف في عرفات والمبيت في مزدلفة من أهم أعمال الحج.",
+      "expectedTermIds": [
+        "wuquf",
+        "arafat",
+        "muzdalifah",
+        "hajj"
+      ],
+      "translatedText": "Wukuf di Arafah dan mabit di Muzdalifah adalah termasuk amal ibadah haji yang paling penting.",
+      "latencyMs": 1006,
+      "inputTokens": 274,
+      "outputTokens": 35,
+      "verification": {
+        "expectedCount": 4,
+        "preserved": [
+          "arafat",
+          "muzdalifah",
+          "hajj",
+          "wuquf"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_ID_05",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "طريق المشاة من مخيم منى إلى الجمرات مظلل ومبرد بالرذاذ.",
+      "expectedTermIds": [
+        "mina",
+        "jamarat"
+      ],
+      "translatedText": "Jalur pejalan kaki dari kemah Mina ke jamarat diberi atap dan didinginkan dengan semprotan air.",
+      "latencyMs": 3816,
+      "inputTokens": 278,
+      "outputTokens": 35,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "jamarat",
+          "mina"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_ID_06",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "أبرز باركود نسك عند بوابة الروضة الشريفة في المسجد النبوي.",
+      "expectedTermIds": [
+        "nusuk",
+        "rawdah",
+        "masjid_an_nabawi"
+      ],
+      "translatedText": "Tunjukkan barcode Nusuk di dekat pintu Raudhah di Masjid Nabawi.",
+      "latencyMs": 6020,
+      "inputTokens": 280,
+      "outputTokens": 26,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "masjid_an_nabawi",
+          "rawdah",
+          "nusuk"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_ID_07",
+      "sourceLang": "ar",
+      "targetLang": "id",
+      "sourceText": "تم توثيق الهدي عبر المنصة الرسمية قبل التحلل.",
+      "expectedTermIds": [
+        "hady",
+        "tahallul"
+      ],
+      "translatedText": "Hadyu telah didokumentasikan melalui platform resmi sebelum tahallul.",
+      "latencyMs": 3840,
+      "inputTokens": 273,
+      "outputTokens": 22,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "hady",
+          "tahallul"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_EN_01",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "يرجى المحافظة على الإحرام حتى نتم الطواف والسعي.",
+      "expectedTermIds": [
+        "ihram",
+        "tawaf",
+        "say"
+      ],
+      "translatedText": "Please maintain your ihram until we complete tawaf and sa'y.",
+      "latencyMs": 1214,
+      "inputTokens": 280,
+      "outputTokens": 25,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "ihram",
+          "tawaf",
+          "say"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_EN_02",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "ننتظر عند ممر الكعبة باتجاه الحجر الأسود ومقام إبراهيم.",
+      "expectedTermIds": [
+        "kaaba",
+        "hajar_al_aswad",
+        "maqam_ibrahim"
+      ],
+      "translatedText": "We are waiting near the passageway of the Kaaba towards Hajar al-Aswad and Maqam Ibrahim.",
+      "latencyMs": 50600,
+      "inputTokens": 282,
+      "outputTokens": 35,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "kaaba",
+          "hajar_al_aswad",
+          "maqam_ibrahim"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_EN_03",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "اجمع الحصى في مزدلفة قبل التوجه إلى منى والجمرات.",
+      "expectedTermIds": [
+        "muzdalifah",
+        "mina",
+        "jamarat"
+      ],
+      "translatedText": "Collect the pebbles in Muzdalifah before heading to Mina and the Jamarat.",
+      "latencyMs": 3914,
+      "inputTokens": 279,
+      "outputTokens": 22,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "muzdalifah",
+          "jamarat",
+          "mina"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_EN_04",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "الوقوف بعرفات يبدأ بعد الزوال حتى غروب الشمس.",
+      "expectedTermIds": [
+        "wuquf",
+        "arafat"
+      ],
+      "translatedText": "The wuquf in Arafat begins after noon until sunset.",
+      "latencyMs": 5043,
+      "inputTokens": 278,
+      "outputTokens": 24,
+      "verification": {
+        "expectedCount": 2,
+        "preserved": [
+          "arafat",
+          "wuquf"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_EN_05",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "افتح تطبيق نسك لإظهار تصريح العمرة ودخول المسجد الحرام.",
+      "expectedTermIds": [
+        "nusuk",
+        "umrah",
+        "masjid_al_haram"
+      ],
+      "translatedText": "Open the Nusuk app to show your Umrah permit and entry to Masjid al-Haram.",
+      "latencyMs": 2516,
+      "inputTokens": 281,
+      "outputTokens": 30,
+      "verification": {
+        "expectedCount": 3,
+        "preserved": [
+          "masjid_al_haram",
+          "umrah",
+          "nusuk"
+        ],
+        "missed": [],
+        "forbiddenHits": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "AR_EN_06",
+      "sourceLang": "ar",
+      "targetLang": "en",
+      "sourceText": "تذوّق ماء زمزم بعد إتمام مناسك الطواف والتحلل.",
+      "expectedTermIds": [
+        "zamzam",
+        "nusuk",
+        "tawaf",
+        "tahallul"
+      ],
+      "translatedText": "Taste Zamzam water after completing the rituals of tawaf and tahallul.",
+      "latencyMs": 4308,
+      "inputTokens": 282,
+      "outputTokens": 22,
+      "verification": {
+        "expectedCount": 4,
+        "preserved": [
+          "tawaf",
+          "zamzam",
+          "tahallul"
+        ],
+        "missed": [
+          "nusuk"
+        ],
+        "forbiddenHits": [],
+        "passed": false
+      }
+    }
+  ]
+}
