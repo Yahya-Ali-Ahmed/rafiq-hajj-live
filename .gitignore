@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-ssr/
+.env
+.env.*
+!.env.example
+.vercel
+playwright-report/
+test-results/
+coverage/
+*.webm
+!docs/*.mp4
+!docs/*.pptx
+!docs/*.pdf
+.DS_Store
+Thumbs.db
