@@ -12,7 +12,7 @@ export interface ApiResponse {
   end(): ApiResponse;
 }
 
-export function parseJsonBody<T extends Record<string, unknown>>(body: unknown): T {
+export function parseJsonBody<T extends object>(body: unknown): T {
   if (!body) return {} as T;
   if (typeof body === "string") {
     try {
