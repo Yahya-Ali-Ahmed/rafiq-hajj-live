@@ -5,7 +5,7 @@
 > **Live App (GitHub Pages — Primary):** https://yahya-ali-ahmed.github.io/rafiq-hajj-live/ *(supports optional browser-only BYOK `localStorage` Gemini API key for live translation & Live WebSocket; offline Lost Card, Makkah/Mina Heat Alert, and Manasik Glossary work with zero key)*  
 > **Optional Serverless Mode (Vercel):** [`api/token.ts`](api/token.ts), [`api/translate.ts`](api/translate.ts), [`api/room.ts`](api/room.ts) + [`vercel.json`](vercel.json) (`GEMINI_API_KEY` held server-side)  
 > **Pitch Deck:** [`docs/Rafiq_Pitch.pptx`](docs/Rafiq_Pitch.pptx) · [`docs/Rafiq_Pitch.pdf`](docs/Rafiq_Pitch.pdf)  
-> **Demo Video (75s MP4):** [`docs/Rafiq_Demo.mp4`](docs/Rafiq_Demo.mp4) *(YouTube unlisted link pending upload by video agent)*
+> **Demo Video (YouTube Unlisted):** https://youtu.be/7yBHZULdLmc *(local 75s MP4: [`docs/Rafiq_Demo.mp4`](docs/Rafiq_Demo.mp4))*
 
 ---
 
