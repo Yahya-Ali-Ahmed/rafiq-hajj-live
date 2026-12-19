@@ -2,11 +2,13 @@ import { useRef, useState } from "react";
 import {
   ArrowLeftRight,
   CheckCircle2,
+  KeyRound,
   Mic,
   Radio,
   Send,
   ShieldAlert,
   Square,
+  Trash2,
   Upload,
   Volume2,
 } from "lucide-react";
@@ -18,7 +20,10 @@ import {
 } from "../lib/languages";
 import {
   arrayBufferToBase64,
+  clearByokGeminiKey,
+  getByokGeminiKey,
   RafiqLiveSessionManager,
+  setByokGeminiKey,
   speakWithBrowserTts,
   translateViaFallbackApi,
   type LiveConnectionState,
@@ -76,6 +81,7 @@ export function TranslatorPane({ locale }: TranslatorPaneProps) {
   const [apiNotice, setApiNotice] = useState<string>("");
   const [turns, setTurns] = useState<TranslationTurn[]>([]);
   const [selectedTerm, setSelectedTerm] = useState<ManasikTerm | null>(null);
+  const [byokKey, setByokKey] = useState<string>(() => getByokGeminiKey());
 
   const liveManagerRef = useRef<RafiqLiveSessionManager | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -234,6 +240,48 @@ export function TranslatorPane({ locale }: TranslatorPaneProps) {
 
   return (
     <section className="panel" data-testid="translator-pane">
+      <div className="byok-box" data-testid="byok-box">
+        <div className="byok-header">
+          <span className="byok-title">
+            <KeyRound size={15} /> {t(locale, "byok.title")}
+          </span>
+          {byokKey.trim() && (
+            <span className="badge badge-ok" data-testid="byok-active-badge">
+              {t(locale, "byok.active")}
+            </span>
+          )}
+        </div>
+        <div className="byok-row">
+          <input
+            type="password"
+            value={byokKey}
+            onChange={(e) => {
+              const next = e.target.value;
+              setByokKey(next);
+              setByokGeminiKey(next);
+              if (next.trim()) setApiNotice("");
+            }}
+            placeholder={t(locale, "byok.placeholder")}
+            autoComplete="off"
+            spellCheck={false}
+            data-testid="byok-key-input"
+          />
+          <button
+            type="button"
+            className="btn btn-outline"
+            disabled={!byokKey}
+            onClick={() => {
+              setByokKey("");
+              clearByokGeminiKey();
+            }}
+            data-testid="byok-clear-btn"
+          >
+            <Trash2 size={15} /> {t(locale, "byok.clear")}
+          </button>
+        </div>
+        <div className="byok-note">{t(locale, "byok.note")}</div>
+      </div>
+
       <div className="lang-pair-bar">
         <div>
           <label className="field-label">{t(locale, "tr.from")}</label>

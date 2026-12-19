@@ -73,8 +73,13 @@ export function GroupModePane({ locale }: GroupModePaneProps) {
         [primaryTarget]: resp.translatedText,
         ...(resp.groupTranslations ?? {}),
       };
-    } catch {
-      setNotice(t(locale, "tr.staticNotice"));
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "";
+      setNotice(
+        msg === "SERVERLESS_API_UNAVAILABLE" || !msg
+          ? t(locale, "tr.staticNotice")
+          : msg
+      );
     }
 
     await publishGroupMessage({

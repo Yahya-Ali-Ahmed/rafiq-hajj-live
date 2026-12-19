@@ -2,7 +2,8 @@
 
 > **YZM301 · Ödev 3 (Yeni Deprem Üretmek)** · **Öğrenci:** Yahya Ali Ahmed (`9241478005`)  
 > **Repository:** https://github.com/Yahya-Ali-Ahmed/rafiq-hajj-live  
-> **Live Static PWA (GitHub Pages):** https://yahya-ali-ahmed.github.io/rafiq-hajj-live/  
+> **Live App (GitHub Pages — Primary):** https://yahya-ali-ahmed.github.io/rafiq-hajj-live/ *(supports optional browser-only BYOK `localStorage` Gemini API key for live translation & Live WebSocket; offline Lost Card, Makkah/Mina Heat Alert, and Manasik Glossary work with zero key)*  
+> **Optional Serverless Mode (Vercel):** [`api/token.ts`](api/token.ts), [`api/translate.ts`](api/translate.ts), [`api/room.ts`](api/room.ts) + [`vercel.json`](vercel.json) (`GEMINI_API_KEY` held server-side)  
 > **Pitch Deck:** [`docs/Rafiq_Pitch.pptx`](docs/Rafiq_Pitch.pptx) · [`docs/Rafiq_Pitch.pdf`](docs/Rafiq_Pitch.pdf)  
 > **Demo Video (75s MP4):** [`docs/Rafiq_Demo.mp4`](docs/Rafiq_Demo.mp4) *(YouTube unlisted link pending upload by video agent)*
 
@@ -79,7 +80,7 @@ All metrics below were measured by running `eval/run_eval.mjs` on [`eval/manasik
 
 | Metric | Measured Result |
 |---|---|
-| **Unit Tests (`npm test`)** | **18 / 18 passed** across 4 suites (`glossary`, `languages`, `heatAndEmergency`, `apiHandlers`) |
+| **Unit Tests (`npm test`)** | **22 / 22 passed** across 5 suites (`glossary`, `languages`, `heatAndEmergency`, `apiHandlers`, `byok`) |
 | **Manasik Term Preservation (30 sentences)** | **79 / 80 (98.8%)** — TR `100%`, UR `100%`, ID `100%`, EN `94.4%` |
 | **Exact Sentence Glossary Pass** | **29 / 30 (96.7%)** · **0** forbidden literalizations |
 | **A/B vs. Unconstrained Baseline (12 sentences)** | Baseline **30 / 34 (88.2%, 8/12 pass)** → Rafiq **79 / 80 (98.8%, 29/30 pass)** |
@@ -94,9 +95,9 @@ Honest error analysis: in `AR_EN_06`, `gemini-2.5-flash` rendered *"مناسك"*
 
 ## 6. Known Limitations & Privacy
 
-- **Static GitHub Pages vs. Vercel Serverless:** GitHub Pages hosts the static PWA bundle cleanly (offline Lost Card, Manasik Glossary, Makkah/Mina Heat Alert, local multi-tab Group sync via `BroadcastChannel`), whereas `/api/token`, `/api/translate`, and `/api/room` require a serverless Node host (Vercel). When `/api/*` is absent on static hosting, the UI displays an explicit notice rather than failing silently.
+- **Static GitHub Pages (Primary Live Hosting + BYOK) vs. Optional Vercel Serverless:** The primary live deployment on [GitHub Pages](https://yahya-ali-ahmed.github.io/rafiq-hajj-live/) works immediately without a key for the offline Lost Card, Manasik Glossary, Makkah/Mina Heat Alert, and local multi-tab Group sync (`BroadcastChannel`), and also supports live Gemini translation & `gemini-4-live` WebSocket streaming via an optional **BYOK (Bring Your Own Key)** field in the Live Interpreter tab (stored exclusively in browser `localStorage` under `rafiq_gemini_api_key`). Optionally, deploying the repository on Vercel enables server-side `/api/token`, `/api/translate`, and `/api/room` without a client key.
 - **In-Memory Group Room & Rate Limiter:** `api/room.ts` and `api/_rateLimit.ts` use per-instance in-memory state (30-min room TTL) to avoid external DB credentials; multi-region production deployment should swap the adapter for Upstash Redis or Supabase Realtime.
-- **Privacy (KVKK / Saudi PDPL):** Zero audio or translation transcripts are persisted to disk or database. Pilgrim emergency card details stay strictly inside browser `localStorage`.
+- **Privacy (KVKK / Saudi PDPL):** Zero audio or translation transcripts are persisted to disk or database. Pilgrim emergency card details and any optional BYOK Gemini API key stay strictly inside browser `localStorage`.
 
 ---
 

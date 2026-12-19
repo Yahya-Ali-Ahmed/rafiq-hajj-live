@@ -226,6 +226,52 @@ body {
   align-items: end;
 }
 
+.byok-box {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--emerald-soft);
+  border: 1px solid #c5dfd4;
+}
+
+.byok-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.byok-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.byok-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.byok-row input {
+  flex: 1;
+}
+
+.byok-row .btn {
+  white-space: nowrap;
+}
+
+.byok-note {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
 .field-label {
   display: block;
   font-size: 0.8rem;

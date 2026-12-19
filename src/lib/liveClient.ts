@@ -1,10 +1,41 @@
-import { GoogleGenAI, Modality, type LiveServerMessage, type Session } from "@google/genai";
+import { GoogleGenAI, Modality, Type, type LiveServerMessage, type Session } from "@google/genai";
 import {
   buildGlossaryPromptInstruction,
   verifyGlossaryPreservation,
   type GlossaryVerificationResult,
 } from "./glossaryGuard";
-import { getLanguageMeta, type LangCode } from "./languages";
+import { getLanguageMeta, isSupportedLang, type LangCode } from "./languages";
+
+export const RAFIQ_GEMINI_KEY_STORAGE = "rafiq_gemini_api_key";
+export const DEFAULT_BYOK_TRANSLATE_MODEL = "gemini-2.5-flash";
+export const DEFAULT_BYOK_LIVE_MODEL = "gemini-4-live";
+
+export function getByokGeminiKey(): string {
+  try {
+    if (typeof localStorage === "undefined") return "";
+    return (localStorage.getItem(RAFIQ_GEMINI_KEY_STORAGE) ?? "").trim();
+  } catch {
+    return "";
+  }
+}
+
+export function setByokGeminiKey(key: string): void {
+  try {
+    if (typeof localStorage === "undefined") return;
+    const clean = key.trim();
+    if (!clean) {
+      localStorage.removeItem(RAFIQ_GEMINI_KEY_STORAGE);
+    } else {
+      localStorage.setItem(RAFIQ_GEMINI_KEY_STORAGE, clean);
+    }
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+}
+
+export function clearByokGeminiKey(): void {
+  setByokGeminiKey("");
+}
 
 export interface TranslationTurn {
   id: string;
@@ -98,7 +129,7 @@ export async function requestEphemeralToken(
   });
 
   const contentType = res.headers.get("content-type") || "";
-  if (!contentType.includes("application/json")) {
+  if (res.status === 404 || !contentType.includes("application/json")) {
     throw new Error("SERVERLESS_API_UNAVAILABLE");
   }
   const data = (await res.json()) as TokenResponse & { error?: string; message?: string };
@@ -108,21 +139,164 @@ export async function requestEphemeralToken(
   return data;
 }
 
-export async function translateViaFallbackApi(params: {
+export interface FallbackTranslateParams {
   sourceLang: LangCode;
   targetLang: LangCode;
   text?: string;
   audioBase64?: string;
   audioMimeType?: string;
   groupTargetLangs?: LangCode[];
-}): Promise<TranslateApiResponse> {
+}
+
+export async function translateDirectlyWithGeminiRest(
+  params: FallbackTranslateParams,
+  apiKey: string
+): Promise<TranslateApiResponse> {
+  const cleanKey = apiKey.trim();
+  if (!cleanKey) {
+    throw new Error("SERVERLESS_API_UNAVAILABLE");
+  }
+
+  const rawText = typeof params.text === "string" ? params.text.trim() : "";
+  const audioBase64 = typeof params.audioBase64 === "string" ? params.audioBase64.trim() : "";
+  const audioMimeType = params.audioMimeType || "audio/webm";
+  const extraLangs = (params.groupTargetLangs ?? []).filter(
+    (l): l is LangCode => isSupportedLang(l) && l !== params.sourceLang
+  );
+
+  const sysInstruction = buildGlossaryPromptInstruction(
+    params.sourceLang,
+    params.targetLang
+  );
+  const groupDirective = extraLangs.length
+    ? `\nAlso provide translations for these group broadcast languages in groupTranslations: ${extraLangs.join(", ")}. Preserve all Manasik glossary terms in every language.`
+    : "";
+
+  const parts: Array<{ text: string } | { inlineData: { mimeType: string; data: string } }> = [];
+  if (audioBase64) {
+    parts.push({ inlineData: { mimeType: audioMimeType, data: audioBase64 } });
+    parts.push({
+      text: `Transcribe the spoken ${params.sourceLang} audio accurately in sourceTranscript, and translate it to ${params.targetLang} in translatedText.${groupDirective}`,
+    });
+  } else {
+    parts.push({
+      text: `Translate this ${params.sourceLang} utterance to ${params.targetLang}:\n"""${rawText}"""${groupDirective}`,
+    });
+  }
+
+  const properties: Record<string, { type: Type; description?: string }> = {
+    sourceTranscript: {
+      type: Type.STRING,
+      description: `Accurate transcript in ${params.sourceLang}`,
+    },
+    translatedText: {
+      type: Type.STRING,
+      description: `Faithful translation in ${params.targetLang} preserving Manasik terms`,
+    },
+  };
+  if (extraLangs.length > 0) {
+    properties.groupTranslationsJson = {
+      type: Type.STRING,
+      description: `JSON object string mapping language codes (${extraLangs.join(",")}) to translated strings`,
+    };
+  }
+
+  const startMs = Date.now();
+  const model = DEFAULT_BYOK_TRANSLATE_MODEL;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-goog-api-key": cleanKey,
+    },
+    body: JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: sysInstruction }],
+      },
+      contents: [{ role: "user", parts }],
+      generationConfig: {
+        temperature: 0,
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: Type.OBJECT,
+          properties,
+          required: ["sourceTranscript", "translatedText"],
+        },
+      },
+    }),
+  });
+
+  const payload = (await res.json().catch(() => null)) as {
+    candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number };
+    error?: { message?: string };
+  } | null;
+
+  if (!res.ok) {
+    const errMsg = payload?.error?.message || `HTTP_${res.status}`;
+    throw new Error(errMsg.replace(/AIza[0-9A-Za-z_-]+/g, "[REDACTED]"));
+  }
+
+  const rawModelText =
+    payload?.candidates?.[0]?.content?.parts
+      ?.map((p) => p.text ?? "")
+      .join("") || "{}";
+
+  const parsed = JSON.parse(rawModelText) as {
+    sourceTranscript?: string;
+    translatedText?: string;
+    groupTranslationsJson?: string;
+  };
+
+  const sourceTranscript = (parsed.sourceTranscript ?? rawText).trim();
+  const translatedText = (parsed.translatedText ?? "").trim();
+  let groupTranslations: Record<string, string> = {};
+  if (parsed.groupTranslationsJson) {
+    try {
+      groupTranslations = JSON.parse(parsed.groupTranslationsJson) as Record<string, string>;
+    } catch {
+      groupTranslations = {};
+    }
+  }
+
+  const latencyMs = Math.max(1, Date.now() - startMs);
+  const glossaryVerification = verifyGlossaryPreservation(
+    sourceTranscript,
+    translatedText,
+    params.sourceLang,
+    params.targetLang
+  );
+
+  return {
+    sourceTranscript,
+    translatedText,
+    groupTranslations,
+    glossaryVerification,
+    model,
+    latencyMs,
+    usage: {
+      inputTokens: payload?.usageMetadata?.promptTokenCount ?? 0,
+      outputTokens: payload?.usageMetadata?.candidatesTokenCount ?? 0,
+    },
+  };
+}
+
+export async function translateViaFallbackApi(
+  params: FallbackTranslateParams
+): Promise<TranslateApiResponse> {
   const res = await fetch("/api/translate", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(params),
   });
   const contentType = res.headers.get("content-type") || "";
-  if (!contentType.includes("application/json")) {
+  if (res.status === 404 || !contentType.includes("application/json")) {
+    const byokKey = getByokGeminiKey();
+    if (byokKey) {
+      return translateDirectlyWithGeminiRest(params, byokKey);
+    }
     throw new Error("SERVERLESS_API_UNAVAILABLE");
   }
   const data = (await res.json()) as TranslateApiResponse & {
@@ -156,13 +330,28 @@ export class RafiqLiveSessionManager {
   }): Promise<void> {
     params.onState("connecting");
     try {
-      const tokenInfo = await requestEphemeralToken(
-        params.sourceLang,
-        params.targetLang
-      );
+      let apiKeyOrToken: string;
+      let model = DEFAULT_BYOK_LIVE_MODEL;
+
+      try {
+        const tokenInfo = await requestEphemeralToken(
+          params.sourceLang,
+          params.targetLang
+        );
+        apiKeyOrToken = tokenInfo.token;
+        model = tokenInfo.model || DEFAULT_BYOK_LIVE_MODEL;
+      } catch (tokenErr) {
+        const errMsg = tokenErr instanceof Error ? tokenErr.message : "";
+        const byokKey = getByokGeminiKey();
+        if (errMsg === "SERVERLESS_API_UNAVAILABLE" && byokKey) {
+          apiKeyOrToken = byokKey;
+        } else {
+          throw tokenErr;
+        }
+      }
 
       const ai = new GoogleGenAI({
-        apiKey: tokenInfo.token,
+        apiKey: apiKeyOrToken,
         httpOptions: { apiVersion: "v1alpha" },
       });
 
@@ -171,7 +360,7 @@ export class RafiqLiveSessionManager {
       this.turnStartMs = Date.now();
 
       this.session = await ai.live.connect({
-        model: tokenInfo.model,
+        model,
         config: {
           responseModalities: [Modality.AUDIO],
           temperature: 0,
@@ -184,7 +373,7 @@ export class RafiqLiveSessionManager {
         },
         callbacks: {
           onopen: () => {
-            params.onState("connected", tokenInfo.model);
+            params.onState("connected", model);
           },
           onmessage: (msg: LiveServerMessage) => {
             const sc = msg.serverContent;
